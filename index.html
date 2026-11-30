@@ -750,7 +750,7 @@ function sendOrder(o){
   try { fetch(hook, {method: "POST", mode: "no-cors", keepalive: true, headers: {"Content-Type": "text/plain;charset=utf-8"}, body: JSON.stringify(payload)}).catch(function(){}); } catch (e) {}
 }
 function newOrderNo(){ var d = new Date(), pad = function(n){ return (n < 10 ? "0" : "") + n; }; return "IM-" + pad(d.getMonth() + 1) + pad(d.getDate()) + "-" + String(Math.floor(1000 + Math.random() * 9000)); }
-function payApi(){ var a = safeUrl(data().settings.payApi); var top = false; try { top = window.top === window; } catch (e) {} return a && top && /^https:\/\//.test(a) ? a.replace(/\/+$/, "") : ""; }
+function payApi(){ var raw = String(data().settings.payApi || "").trim(); if (raw && !/^https?:\/\//i.test(raw)) raw = "https://" + raw; var a = safeUrl(raw); var top = false; try { top = window.top === window; } catch (e) {} return a && top && /^https:\/\//.test(a) ? a.replace(/\/+$/, "") : ""; }
 function goPay(o){
   var a = payApi(); if (!a || !o) return;
   var f = document.createElement("form"); f.method = "POST"; f.action = a + "/pay"; f.style.display = "none";
